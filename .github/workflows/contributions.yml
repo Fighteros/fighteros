@@ -15,10 +15,11 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - run: node --test scripts/
+      - run: node --test scripts/contributions.test.mjs
 
       - run: node scripts/contributions.mjs "$GITHUB_REPOSITORY_OWNER" assets/contributions.svg
         env:
@@ -30,4 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update contribution heatmap" -- assets/contributions.svg
+          git pull --rebase
           git push

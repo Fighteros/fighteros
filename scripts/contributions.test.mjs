@@ -31,6 +31,21 @@ test('paints the busiest days in the accent and empty days in the tile colour', 
   assert.equal(empty.fill, '#141414');
 });
 
+test('gives every contribution level its own colour', () => {
+  const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
+  const week = { contributionDays: levels.map((level, w) => day(`2026-12-0${w + 1}`, w + 2, level)) };
+  const fills = cells(render({ totalContributions: 1, weeks: [week] })).map((c) => c.fill);
+  assert.deepEqual(fills, ['#141414', '#253c3e', '#426c6f', '#67a9ad', '#93f1f7']);
+});
+
+test('drops a month label that would crowd the next one', () => {
+  const week = (start) => ({ contributionDays: [day(start, 0)] });
+  const svg = render({ totalContributions: 1, weeks: [week('2026-11-29'), week('2026-12-06'), week('2026-12-13')] });
+  const labels = [...svg.matchAll(/<text x="([\d.]+)" y="152"[^>]*>(\w{3})</g)].map(([, x, m]) => [m, +x]);
+  const [, dec] = cells(svg);
+  assert.deepEqual(labels, [['Dec', dec.x]]);
+});
+
 test('shows the yearly total in the heading', () => {
   assert.match(render(calendar), />390 contributions in the last year</);
 });
