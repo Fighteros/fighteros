@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://abdulghany-fullstack.vercel.app/"><img src="assets/btn-portfolio.svg" height="48" alt="See my work" /></a>&nbsp;
   <a href="https://www.linkedin.com/in/realahmedabdelghany/"><img src="assets/btn-linkedin.svg" height="48" alt="Connect on LinkedIn" /></a>&nbsp;
-  <a href="mailto:am5419@fayoum.edu.eg"><img src="assets/btn-email.svg" height="48" alt="Send an email" /></a>
+  <a href="mailto:aabdulghany0011@gmail.com"><img src="assets/btn-email.svg" height="48" alt="Send an email" /></a>
 </p>
 
 ### GitHub activity
