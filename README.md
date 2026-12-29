@@ -62,5 +62,3 @@ File uploads for NestJS in two steps, so a form that never gets saved doesn't le
   <source media="(prefers-color-scheme: light)" srcset="assets/chart-light-phone.svg">
   <img src="assets/chart-light-wide.svg" width="100%" alt="My GitHub contributions since 2020, private work included, drawn as stacks of containers. 2021 was the busiest year, and military service from February 2022 to November 2024 explains the quiet part.">
 </picture></p>
-
-<sub>The pictures come from the 3D code of my portfolio. [A small script](scripts/contributions.mjs) redraws the chart every night.</sub>
